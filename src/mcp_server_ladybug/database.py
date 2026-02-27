@@ -26,12 +26,11 @@ class DatabaseClient:
             conn = lb.Connection(db)
 
             logger.info("Loading DuckDB extensions: json")
-            conn.execute("INSTALL json")
-            conn.execute("LOAD json")
-
-            logger.info("Loading DuckDB extensions: duckdb")
-            conn.execute("INSTALL duckdb")
-            conn.execute("LOAD duckdb")
+            try:
+                conn.execute("INSTALL json")
+                conn.execute("LOAD json")
+            except Exception as e:
+                logger.warning(f"Failed to load json extension: {e}")
 
             logger.info("Successfully connected to Ladybug database")
             return conn

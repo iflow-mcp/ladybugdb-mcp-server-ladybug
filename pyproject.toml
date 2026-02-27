@@ -1,5 +1,5 @@
 [project]
-name = "mcp-server-ladybug"
+name = "iflow-mcp_ladybugdb-mcp-server-ladybug"
 version = "0.1.2"
 description = "A MCP server for LadybugDB - an embedded graph database with Cypher query language"
 readme = "README.md"
@@ -16,6 +16,9 @@ dependencies = [
 
 [project.scripts]
 mcp-server-ladybug = "mcp_server_ladybug:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_server_ladybug"]
 
 [build-system]
 requires = ["hatchling"]
